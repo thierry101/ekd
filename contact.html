@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact — EKD SARL | M'Bengué, Korhogo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-link"><img src="images/logo_ekd_sarl.jpeg" alt="Logo EKD SARL" class="brand-logo" /><span class="brand-wordmark">EKD SARL</span></a>
+        <nav class="main-nav" aria-label="Navigation principale">
+          <a href="index.html" class="nav-link">Accueil</a><a href="a-propos.html" class="nav-link">À Propos</a><a href="expertises.html" class="nav-link">Expertises</a><a href="galerie-photo.html" class="nav-link">Galerie photo</a><a href="contact.html" class="nav-link active">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <a href="contact.html" class="btn btn-primary header-cta">Demander un devis</a>
+          <button type="button" class="mobile-menu-btn" aria-label="Ouvrir le menu" onclick="document.getElementById('mobileDrawer').classList.toggle('open')">☰</button>
+        </div>
+      </div>
+      <div id="mobileDrawer" class="mobile-drawer">
+        <div class="mobile-drawer-meta">Korhogo (M'Bengué, Côte d'Ivoire) · RCCM CI-KGO-2011-B-139</div>
+        <nav class="mobile-drawer-links" aria-label="Navigation mobile">
+          <a href="index.html">Accueil</a><a href="a-propos.html">À Propos</a><a href="expertises.html">Expertises</a><a href="galerie-photo.html">Galerie photo</a><a href="contact.html" class="active">Contact</a>
+        </nav>
+        <a href="contact.html" class="btn btn-primary" style="width: 100%">Demander un devis</a>
+      </div>
+    </header>
+    <main>
+      <section class="page-banner">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>›</span><span class="breadcrumb-current">Contact</span></nav>
+          <p class="banner-kicker">Direction Générale &amp; Bureau d'Études · M'Bengué</p>
+          <h1 class="banner-title">Nous Contacter</h1>
+          <p class="banner-subtitle">Transmettez votre demande de devis, cahier des charges ou sollicitation de partenariat institutionnel directement à nos équipes.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="grid-asymmetric" style="gap: 2rem; align-items: start">
+            <div class="card">
+              <h2 class="card-title" style="font-size: 1.25rem">Coordonnées officielles</h2>
+              <p class="card-text" style="margin-bottom: 1.5rem">ENTREPRISE KONE DAOUDA (EKD SARL) — Intervention sur toute la Côte d’Ivoire.</p>
+              <div style="display: flex; flex-direction: column; gap: 1.15rem; font-size: 0.875rem">
+                <div><p style="font-weight: 700; color: var(--navy)">Siège Social</p><p style="color: var(--muted)">Korhogo (M'Bengué, Côte d'Ivoire)<br />Région du Poro — District des Savanes</p></div>
+                <div><p style="font-weight: 700; color: var(--navy)">Gérance Statutaire</p><p style="color: var(--muted)">M. KONE Daouda</p></div>
+                <div><p style="font-weight: 700; color: var(--navy)">Téléphone &amp; Messagerie</p><p class="font-mono" style="color: var(--muted)">+225 27 36 86 00 00 · contact@ekdsarl.ci</p></div>
+                <div><p style="font-weight: 700; color: var(--navy)">Horaires d’ouverture</p><p style="color: var(--muted)">Lundi – Vendredi : 08h00 – 18h00<br />Samedi : 08h30 – 13h00</p></div>
+                <div style="padding-top: 1rem; border-top: 1px solid var(--border)"><p style="font-weight: 700; color: var(--navy)">Références légales</p><p class="font-mono" style="font-size: 0.75rem; color: var(--muted)">RCCM CI-KGO-2011-B-139 · Greffe TPI N° 036/11</p></div>
+              </div>
+            </div>
+            <div class="card" style="padding: 2rem">
+              <div style="padding-bottom: 1rem; border-bottom: 1px solid var(--border)">
+                <h2 class="card-title" style="font-size: 1.375rem">Formulaire de demande</h2>
+                <p style="font-size: 0.875rem; color: var(--muted); margin-top: 0.25rem">Renseignez vos coordonnées pour recevoir une proposition technique et financière.</p>
+              </div>
+              <form id="contactForm" onsubmit="submitContactForm(event)" style="margin-top: 1.5rem">
+                <div class="grid-2" style="gap: 1rem">
+                  <div class="form-group"><label for="fullName" class="form-label">Nom &amp; Prénoms *</label><input id="fullName" type="text" required class="form-control" placeholder="Ex. Kouadio Yao" /></div>
+                  <div class="form-group"><label for="org" class="form-label">Structure / Entreprise</label><input id="org" type="text" class="form-control" placeholder="Collectivité / Société" /></div>
+                </div>
+                <div class="grid-2" style="gap: 1rem">
+                  <div class="form-group"><label for="phone" class="form-label">Téléphone *</label><input id="phone" type="tel" required class="form-control font-mono" placeholder="+225 07 00 00 00 00" /></div>
+                  <div class="form-group"><label for="email" class="form-label">Adresse e-mail *</label><input id="email" type="email" required class="form-control" placeholder="nom@organisation.ci" /></div>
+                </div>
+                <div class="grid-2" style="gap: 1rem">
+                  <div class="form-group"><label for="domainSelect" class="form-label">Domaine d’intervention *</label><select id="domainSelect" class="form-control"><option value="travaux-publics">01. Travaux Publics</option><option value="batiments">02. Bâtiments</option><option value="forage-hydraulique">03. Forage &amp; Hydraulique</option><option value="exploitation-miniere">04. Exploitation Minière</option><option value="electricite-industrielle">05. Électricité Industrielle</option><option value="mecanique-industrielle">06. Mécanique Industrielle</option><option value="equipement-bureautique">07. Équipement Bureautique</option><option value="commerce-import-export">08. Commerce Import-Export</option></select></div>
+                  <div class="form-group"><label for="subject" class="form-label">Objet</label><input id="subject" type="text" class="form-control" placeholder="Demande de cotation" /></div>
+                </div>
+                <div class="form-group"><label for="message" class="form-label">Description du besoin &amp; localisation *</label><textarea id="message" rows="5" required class="form-control" placeholder="Précisez la nature des travaux et la localité..."></textarea></div>
+                <button type="submit" class="btn btn-primary btn-lg">Transmettre ma demande</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+    <footer class="site-footer no-print">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col-brand">
+            <div class="footer-brand-row">
+              <img src="images/logo_ekd_sarl.jpeg" alt="Logo EKD SARL" class="footer-brand-logo" />
+              <div>
+                <p class="footer-brand-name">ENTREPRISE KONE DAOUDA</p>
+                <p class="footer-brand-sub">EKD SARL · Fondée le 11/10/2011</p>
+              </div>
+            </div>
+            <p class="footer-brand-desc">
+              Opérateur polyvalent de génie civil, d’hydraulique, d’électricité et d’appui
+              minier au service des institutions, collectivités et partenaires industriels en Côte
+              d’Ivoire.
+            </p>
+          </div>
+          <div>
+            <h2 class="footer-heading">Navigation</h2>
+            <ul class="footer-list">
+              <li><a href="index.html">Accueil</a></li>
+              <li><a href="a-propos.html">À Propos</a></li>
+              <li><a href="expertises.html">Expertises</a></li>
+              <li><a href="galerie-photo.html">Galerie photo</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer-heading">Domaines Clés</h2>
+            <ul class="footer-list">
+              <li><a href="expertises.html#travaux-publics">01. Travaux Publics</a></li>
+              <li><a href="expertises.html#batiments">02. Bâtiments</a></li>
+              <li><a href="expertises.html#forage-hydraulique">03. Forage &amp; Hydraulique</a></li>
+              <li><a href="expertises.html#exploitation-miniere">04. Exploitation Minière</a></li>
+              <li><a href="expertises.html#electricite-industrielle">05. Électricité Industrielle</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer-heading">Repères Administratifs</h2>
+            <dl class="footer-dl">
+              <div><dt>Siège Social</dt><dd>Korhogo (M'Bengué, Côte d'Ivoire)</dd></div>
+              <div><dt>Gérance Statutaire</dt><dd>M. KONE Daouda</dd></div>
+              <div><dt>Horaires</dt><dd class="footer-dl-sm">Lundi – Vendredi : 08h00 – 18h00</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 ENTREPRISE KONE DAOUDA (EKD SARL). Tous droits réservés.</p>
+          <p class="footer-credit">design by Dancomm</p>
+        </div>
+      </div>
+    </footer>
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var dom = params.get('domaine');
+        if (dom) {
+          var sel = document.getElementById('domainSelect');
+          if (sel) sel.value = dom;
+        }
+      })();
+      function showToast(title, desc) {
+        var c = document.getElementById('toastContainer'), el = document.createElement('div');
+        el.className = 'toast'; el.innerHTML = '<div class="toast-title">' + title + '</div><div class="toast-desc">' + desc + '</div>';
+        c.appendChild(el); setTimeout(function () { el.remove(); }, 6000);
+      }
+      function submitContactForm(e) {
+        e.preventDefault();
+        var fullName = document.getElementById('fullName').value.trim();
+        if (fullName.length < 2) return;
+        showToast('Demande transmise avec succès', 'Merci ' + fullName + '. Votre demande a bien été enregistrée pour traitement par EKD SARL.');
+        e.target.reset();
+      }
+    </script>
+    <script src="loader.js"></script>
+  </body>
+</html>

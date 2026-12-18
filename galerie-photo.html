@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galerie photo — EKD SARL | Réalisations &amp; Événements</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-link"><img src="images/logo_ekd_sarl.jpeg" alt="Logo EKD SARL" class="brand-logo" /><span class="brand-wordmark">EKD SARL</span></a>
+        <nav class="main-nav" aria-label="Navigation principale">
+          <a href="index.html" class="nav-link">Accueil</a>
+          <a href="a-propos.html" class="nav-link">À Propos</a>
+          <a href="expertises.html" class="nav-link">Expertises</a>
+          <a href="galerie-photo.html" class="nav-link active">Galerie photo</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <a href="contact.html" class="btn btn-primary header-cta">Demander un devis</a>
+          <button type="button" class="mobile-menu-btn" aria-label="Ouvrir le menu" onclick="document.getElementById('mobileDrawer').classList.toggle('open')">☰</button>
+        </div>
+      </div>
+      <div id="mobileDrawer" class="mobile-drawer">
+        <div class="mobile-drawer-meta">Korhogo (M'Bengué, Côte d'Ivoire) · RCCM CI-KGO-2011-B-139</div>
+        <nav class="mobile-drawer-links" aria-label="Navigation mobile">
+          <a href="index.html">Accueil</a><a href="a-propos.html">À Propos</a><a href="expertises.html">Expertises</a><a href="galerie-photo.html" class="active">Galerie photo</a><a href="contact.html">Contact</a>
+        </nav>
+        <a href="contact.html" class="btn btn-primary" style="width: 100%">Demander un devis</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-banner">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>›</span><span class="breadcrumb-current">Galerie photo</span></nav>
+          <p class="banner-kicker">Actions sociales, réalisations &amp; présence institutionnelle</p>
+          <h1 class="banner-title">Galerie Photo</h1>
+          <p class="banner-subtitle">Retrouvez en images les réalisations citoyennes d’EKD SARL : le don d’un château d’eau, le don d’une école coranique à Katonon et la participation au salon SIREXE.</p>
+        </div>
+      </section>
+
+      <section style="background: #fff; border-bottom: 1px solid var(--border); padding: 1rem 0">
+        <div class="container filter-bar" role="tablist" aria-label="Filtrer la galerie photo">
+          <button type="button" class="filter-tab active" onclick="filterGallery('all', this)">Toutes les photos (19)</button>
+          <button type="button" class="filter-tab" onclick="filterGallery('chateau-eau', this)">Don d'un château d'eau (8)</button>
+          <button type="button" class="filter-tab" onclick="filterGallery('ecole-coranique', this)">Don d'une école coranique (9)</button>
+          <button type="button" class="filter-tab" onclick="filterGallery('sirexe', this)">EKD au SIREXE (2)</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container" style="display: flex; flex-direction: column; gap: 3.5rem">
+          <!-- 01 : Don d'un château d'eau (8 images) -->
+          <div class="gallery-section" data-section="chateau-eau">
+            <div class="gallery-section-head">
+              <p class="font-mono" style="font-size: 0.75rem; font-weight: 700; color: var(--amber); margin-bottom: 0.25rem">01. Reportage photo · 8 clichés</p>
+              <h2 class="section-title">Don d'un château d'eau</h2>
+              <p class="section-lead">Inauguration et remise officielle du château d'eau solaire offert par EKD SARL en présence des autorités préfectorales et des équipes techniques.</p>
+            </div>
+            <div class="gallery-grid">
+              <button type="button" class="gallery-card" data-category="chateau-eau" data-title="Remise officielle avec les autorités préfectorales" data-src="images/galerie/chateau_01.jpeg" onclick="openGalleryLightbox(this)"><div class="gallery-thumb"><img src="images/galerie/chateau_01.jpeg" alt="Don d'un château d'eau — Remise officielle avec les autorités préfectorales" /></div><div class="gallery-caption"><p style="font-size: 0.75rem; color: var(--subtle)">Don d'un château d'eau · <span class="font-mono">#01</span></p><p style="margin-top: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--navy)">Remise officielle avec les autorités préfectorales</p></div></button>
+              <button type="button" class="gallery-card" data-category="chateau-eau" data-title="Visite de l'enceinte du château d'eau offert par EKD" data-src="images/galerie/chateau_02.jpeg" onclick="openGalleryLightbox(this)"><div class="gallery-thumb"><img src="images/galerie/chateau_02.jpeg" alt="Don d'un château d'eau — Visite de l'enceinte" /></div><div class="gallery-caption"><p style="font-size: 0.75rem; color: var(--subtle)">Don d'un château d'eau · <span class="font-mono">#02</span></p><p style="margin-top: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--navy)">Visite de l'enceinte du château d'eau offert par EKD</p></div></button>
+              <button type="button" class="gallery-card" data-category="chateau-eau" data-title="Équipe technique EKD SARL devant le château d'eau" data-src="images/galerie/chateau_03.jpeg" onclick="openGalleryLightbox(this)"><div class="gallery-thumb"><img src="images/galerie/chateau_03.jpeg" alt="Don d'un château d'eau — Équipe technique EKD SARL" /></div><div class="gallery-caption"><p style="font-size: 0.75rem; color: var(--subtle)">Don d'un château d'eau · <span class="font-mono">#03</span></p><p style="margin-top: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--navy)">Équipe technique EKD SARL devant le château d'eau</p></div></button>
+              <button type="button" class="gallery-card" data-category="chateau-eau" data-title="Photo de groupe de l'équipe EKD sur le site hydraulique" data-src="images/galerie/chateau_04.jpeg" onclick="openGalleryLightbox(this)"><div class="gallery-thumb"><img src="images/galerie/chateau_04.jpeg" alt="Don d'un château d'eau — Équipe EKD sur le site hydraulique" /></div><div class="gallery-caption"><p style="font-size: 0.75rem; color: var(--subtle)">Don d'un château d'eau · <span class="font-mono">#04</span></p><p style="margin-top: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--navy)">Photo de groupe de l'équipe EKD sur le site hydraulique</p></div></button>
+              <button type="button" class="gallery-card" data-category="chateau-eau" data-title="Vue d'ensemble du château d'eau solaire EKD SARL" data-src="images/galerie/chateau_05.jpeg" onclick="openGalleryLightbox(this)"><div class="gallery-thumb"><img src="images/galerie/chateau_05.jpeg" alt="Don d'un château d'eau — Vue d'ensemble" /></div><div class="gallery-caption"><p style="font-size: 0.75rem; color: var(--subtle)">Don d'un château d'eau · <span class="font-mono">#05</span></p><p style="margin-top: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--navy)">Vue d'ensemble du château d'eau solaire EKD SARL</p></div></button>
+              <button type="button" class="gallery-card" data-category="chateau-eau" data-title="Plaque inaugurale : Don de E.K.D SARL" data-src="images/galerie/chateau_06.jpeg" onclick="openGalleryLightbox(this)"><div class="gallery-thumb"><img src="images/galerie/chateau_06.jpeg" alt="Don d'un château d'eau — Plaque inaugurale" /></div><div class="gallery-caption"><p style="font-size: 0.75rem; color: var(--subtle)">Don d'un château d'eau · <span class="font-mono">#06</span></p><p style="margin-top: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--navy)">Plaque inaugurale : Don de E.K.D SARL</p></div></button>
+              <button type="button" class="gallery-card" data-category="chateau-eau" data-title="Château d'eau sur pylône métallique et clôture de sécurité" data-src="images/galerie/chateau_07.jpeg" onclick="openGalleryLightbox(this)"><div class="gallery-thumb"><img src="images/galerie/chateau_07.jpeg" alt="Don d'un château d'eau — Pylône métallique" /></div><div class="gallery-caption"><p style="font-size: 0.75rem; color: var(--subtle)">Don d'un château d'eau · <span class="font-mono">#07</span></p><p style="margin-top: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--navy)">Château d'eau sur pylône métallique et clôture de sécurité</p></div></button>
+              <button type="button" class="gallery-card" data-category="chateau-eau" data-title="Structure hydraulique et borne-fontaine d'accès à l'eau potable" data-src="images/galerie/chateau_08.jpeg" onclick="openGalleryLightbox(this)"><div class="gallery-thumb"><img src="images/galerie/chateau_08.jpeg" alt="Don d'un château d'eau — Structure hydraulique" /></div><div class="gallery-caption"><p style="font-size: 0.75rem; color: var(--subtle)">Don d'un château d'eau · <span class="font-mono">#08</span></p><p style="margin-top: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--navy)">Structure hydraulique et borne-fontaine d'accès à l'eau potable</p></div></button>
+            </div>
+          </div>
+
+          <!-- 02 : Don d'une école coranique (9 images) -->
+          <div class="gallery-section" data-section="ecole-coranique">
+            <div class="gallery-section-head">
+              <p class="font-mono" style="font-size: 0.75rem; font-weight: 700; color: var(--amber); margin-bottom: 0.25rem">02. Reportage photo · 9 clichés</p>
+              <h2 class="section-title">Don d'une école coranique</h2>
+              <p class="section-lead">Construction et inauguration du bâtiment de trois classes plus bureau de l'École Islamique Daroul Hadiss de Katonon, don d'EKD SARL.</p>
+            </div>
+            <div class="gallery-grid">
+              <button type="button" class="gallery-card" data-category="ecole-coranique" data-title="Allocution dans les nouvelles salles de classe avec les autorités" data-src="images/galerie/ecole_01.jpeg" onclick="openGalleryLightbox(this)"><div class="gallery-thumb"><img src="images/galerie/ecole_01.jpeg" alt="Don d'une école coranique — Allocution" /></div><div class="gallery-caption"><p style="font-size: 0.75rem; color: var(--subtle)">Don d'une école coranique · <span class="font-mono">#01</span></p><p style="margin-top: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--navy)">Allocution dans les nouvelles salles de classe avec les autorités</p></div></button>
+              <button type="button" class="gallery-card" data-category="ecole-coranique" data-title="Mobilisation communautaire devant l’École Islamique Daroul Hadiss" data-src="images/galerie/ecole_02.jpeg" onclick="openGalleryLightbox(this)"><div class="gallery-thumb"><img src="images/galerie/ecole_02.jpeg" alt="Don d'une école coranique — Mobilisation" /></div><div class="gallery-caption"><p style="font-size: 0.75rem; color: var(--subtle)">Don d'une école coranique · <span class="font-mono">#02</span></p><p style="margin-top: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--navy)">Mobilisation communautaire devant l’École Islamique Daroul Hadiss</p></div></button>
+              <button type="button" class="gallery-card" data-category="ecole-coranique" data-title="Coupure du ruban inaugural par le représentant de l’État et M. Koné Daouda" data-src="images/galerie/ecole_03.jpeg" onclick="openGalleryLightbox(this)"><div class="gallery-thumb"><img src="images/galerie/ecole_03.jpeg" alt="Don d'une école coranique — Coupure du ruban" /></div><div class="gallery-caption"><p style="font-size: 0.75rem; color: var(--subtle)">Don d'une école coranique · <span class="font-mono">#03</span></p><p style="margin-top: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--navy)">Coupure du ruban inaugural par le représentant de l’État et M. Koné Daouda</p></div></button>
+              <button type="button" class="gallery-card" data-category="ecole-coranique" data-title="Cérémonie officielle d’ouverture des locaux scolaires" data-src="images/galerie/ecole_04.jpeg" onclick="openGalleryLightbox(this)"><div class="gallery-thumb"><img src="images/galerie/ecole_04.jpeg" alt="Don d'une école coranique — Ouverture des locaux" /></div><div class="gallery-caption"><p style="font-size: 0.75rem; color: var(--subtle)">Don d'une école coranique · <span class="font-mono">#04</span></p><p style="margin-top: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--navy)">Cérémonie officielle d’ouverture des locaux scolaires</p></div></button>
+              <button type="button" class="gallery-card" data-category="ecole-coranique" data-title="Visite guidée de l’intérieur des salles de classe" data-src="images/galerie/ecole_05.jpeg" onclick="openGalleryLightbox(this)"><div class="gallery-thumb"><img src="images/galerie/ecole_05.jpeg" alt="Don d'une école coranique — Visite des salles" /></div><div class="gallery-caption"><p style="font-size: 0.75rem; color: var(--subtle)">Don d'une école coranique · <span class="font-mono">#05</span></p><p style="margin-top: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--navy)">Visite guidée de l’intérieur des salles de classe</p></div></button>
+              <button type="button" class="gallery-card" data-category="ecole-coranique" data-title="Rassemblement des habitants et élèves lors de la remise des clés" data-src="images/galerie/ecole_06.jpeg" onclick="openGalleryLightbox(this)"><div class="gallery-thumb"><img src="images/galerie/ecole_06.jpeg" alt="Don d'une école coranique — Rassemblement" /></div><div class="gallery-caption"><p style="font-size: 0.75rem; color: var(--subtle)">Don d'une école coranique · <span class="font-mono">#06</span></p><p style="margin-top: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--navy)">Rassemblement des habitants et élèves lors de la remise des clés</p></div></button>
+              <button type="button" class="gallery-card" data-category="ecole-coranique" data-title="Façade achevée du bâtiment scolaire de Katonon" data-src="images/galerie/ecole_07.jpeg" onclick="openGalleryLightbox(this)"><div class="gallery-thumb"><img src="images/galerie/ecole_07.jpeg" alt="Don d'une école coranique — Façade achevée" /></div><div class="gallery-caption"><p style="font-size: 0.75rem; color: var(--subtle)">Don d'une école coranique · <span class="font-mono">#07</span></p><p style="margin-top: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--navy)">Façade achevée du bâtiment scolaire de Katonon</p></div></button>
+              <button type="button" class="gallery-card" data-category="ecole-coranique" data-title="Pignon inscrit : Bâtiment de trois classes plus bureau de Katonon" data-src="images/galerie/ecole_08.jpeg" onclick="openGalleryLightbox(this)"><div class="gallery-thumb"><img src="images/galerie/ecole_08.jpeg" alt="Don d'une école coranique — Pignon inscrit" /></div><div class="gallery-caption"><p style="font-size: 0.75rem; color: var(--subtle)">Don d'une école coranique · <span class="font-mono">#08</span></p><p style="margin-top: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--navy)">Pignon inscrit : Bâtiment de trois classes plus bureau de Katonon</p></div></button>
+              <button type="button" class="gallery-card" data-category="ecole-coranique" data-title="Vue latérale complète et rampe d’accès du bâtiment scolaire" data-src="images/galerie/ecole_09.jpeg" onclick="openGalleryLightbox(this)"><div class="gallery-thumb"><img src="images/galerie/ecole_09.jpeg" alt="Don d'une école coranique — Vue latérale" /></div><div class="gallery-caption"><p style="font-size: 0.75rem; color: var(--subtle)">Don d'une école coranique · <span class="font-mono">#09</span></p><p style="margin-top: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--navy)">Vue latérale complète et rampe d’accès du bâtiment scolaire</p></div></button>
+            </div>
+          </div>
+
+          <!-- 03 : EKD au SIREXE (2 images) -->
+          <div class="gallery-section" data-section="sirexe">
+            <div class="gallery-section-head">
+              <p class="font-mono" style="font-size: 0.75rem; font-weight: 700; color: var(--amber); margin-bottom: 0.25rem">03. Reportage photo · 2 clichés</p>
+              <h2 class="section-title">EKD au SIREXE</h2>
+              <p class="section-lead">Participation d'EKD SARL au Salon International des Ressources Extractives et de l'Énergie (SIREXE).</p>
+            </div>
+            <div class="gallery-grid">
+              <button type="button" class="gallery-card" data-category="sirexe" data-title="Équipe EKD SARL sur les stands miniers au SIREXE" data-src="images/galerie/sirexe_01.jpeg" onclick="openGalleryLightbox(this)"><div class="gallery-thumb"><img src="images/galerie/sirexe_01.jpeg" alt="EKD au SIREXE — Stands miniers" /></div><div class="gallery-caption"><p style="font-size: 0.75rem; color: var(--subtle)">EKD au SIREXE · <span class="font-mono">#01</span></p><p style="margin-top: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--navy)">Équipe EKD SARL sur les stands miniers au SIREXE</p></div></button>
+              <button type="button" class="gallery-card" data-category="sirexe" data-title="Représentation officielle d’EKD SARL au SIREXE 2026" data-src="images/galerie/sirexe_02.jpeg" onclick="openGalleryLightbox(this)"><div class="gallery-thumb"><img src="images/galerie/sirexe_02.jpeg" alt="EKD au SIREXE — Représentation officielle" /></div><div class="gallery-caption"><p style="font-size: 0.75rem; color: var(--subtle)">EKD au SIREXE · <span class="font-mono">#02</span></p><p style="margin-top: 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--navy)">Représentation officielle d’EKD SARL au SIREXE 2026</p></div></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="galleryLightbox" class="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Aperçu photo">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem">
+        <div>
+          <p id="lbCategory" style="font-size: 0.75rem; color: var(--amber-bright); font-weight: 600"></p>
+          <p id="lbTitle" style="font-size: 0.9375rem; font-weight: 600; margin-top: 0.15rem"></p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.75rem">
+          <span id="lbCounter" class="font-mono" style="font-size: 0.75rem; color: #CBD5E1"></span>
+          <button type="button" class="gallery-lb-btn" aria-label="Fermer l'aperçu" onclick="closeGalleryLightbox()">✕</button>
+        </div>
+      </div>
+      <div class="gallery-lightbox-stage">
+        <button type="button" class="gallery-lb-btn" aria-label="Photo précédente" onclick="stepLightbox(-1)" style="position: absolute; left: 0.5rem">‹</button>
+        <img id="lbImage" src="" alt="" />
+        <button type="button" class="gallery-lb-btn" aria-label="Photo suivante" onclick="stepLightbox(1)" style="position: absolute; right: 0.5rem">›</button>
+      </div>
+    </div>
+
+    <footer class="site-footer no-print">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col-brand">
+            <div class="footer-brand-row">
+              <img src="images/logo_ekd_sarl.jpeg" alt="Logo EKD SARL" class="footer-brand-logo" />
+              <div>
+                <p class="footer-brand-name">ENTREPRISE KONE DAOUDA</p>
+                <p class="footer-brand-sub">EKD SARL · Fondée le 11/10/2011</p>
+              </div>
+            </div>
+            <p class="footer-brand-desc">
+              Opérateur polyvalent de génie civil, d’hydraulique, d’électricité et d’appui
+              minier au service des institutions, collectivités et partenaires industriels en Côte
+              d’Ivoire.
+            </p>
+          </div>
+          <div>
+            <h2 class="footer-heading">Navigation</h2>
+            <ul class="footer-list">
+              <li><a href="index.html">Accueil</a></li>
+              <li><a href="a-propos.html">À Propos</a></li>
+              <li><a href="expertises.html">Expertises</a></li>
+              <li><a href="galerie-photo.html">Galerie photo</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer-heading">Domaines Clés</h2>
+            <ul class="footer-list">
+              <li><a href="expertises.html#travaux-publics">01. Travaux Publics</a></li>
+              <li><a href="expertises.html#batiments">02. Bâtiments</a></li>
+              <li><a href="expertises.html#forage-hydraulique">03. Forage &amp; Hydraulique</a></li>
+              <li><a href="expertises.html#exploitation-miniere">04. Exploitation Minière</a></li>
+              <li><a href="expertises.html#electricite-industrielle">05. Électricité Industrielle</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer-heading">Repères Administratifs</h2>
+            <dl class="footer-dl">
+              <div><dt>Siège Social</dt><dd>Korhogo (M'Bengué, Côte d'Ivoire)</dd></div>
+              <div><dt>Gérance Statutaire</dt><dd>M. KONE Daouda</dd></div>
+              <div><dt>Horaires</dt><dd class="footer-dl-sm">Lundi – Vendredi : 08h00 – 18h00</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 ENTREPRISE KONE DAOUDA (EKD SARL). Tous droits réservés.</p>
+          <p class="footer-credit">design by Dancomm</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      var currentFilter = 'all';
+      var activeCards = [];
+      var currentIndex = 0;
+
+      function getVisibleCards() {
+        var all = Array.prototype.slice.call(document.querySelectorAll('.gallery-card'));
+        return all.filter(function (card) {
+          return currentFilter === 'all' || card.getAttribute('data-category') === currentFilter;
+        });
+      }
+
+      function filterGallery(cat, btn) {
+        currentFilter = cat;
+        document.querySelectorAll('.filter-tab').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        document.querySelectorAll('.gallery-section').forEach(function (sec) {
+          sec.style.display = (cat === 'all' || sec.getAttribute('data-section') === cat) ? 'block' : 'none';
+        });
+      }
+
+      function renderLightbox() {
+        var card = activeCards[currentIndex];
+        if (!card) return;
+        document.getElementById('lbImage').src = card.getAttribute('data-src');
+        document.getElementById('lbImage').alt = card.getAttribute('data-title');
+        document.getElementById('lbTitle').textContent = card.getAttribute('data-title');
+        var cat = card.getAttribute('data-category');
+        var catLabel = cat === 'chateau-eau' ? "Don d'un château d'eau" : (cat === 'ecole-coranique' ? "Don d'une école coranique" : "EKD au SIREXE");
+        document.getElementById('lbCategory').textContent = catLabel;
+        document.getElementById('lbCounter').textContent = (currentIndex + 1) + ' / ' + activeCards.length;
+      }
+
+      function openGalleryLightbox(card) {
+        activeCards = getVisibleCards();
+        currentIndex = activeCards.indexOf(card);
+        if (currentIndex < 0) currentIndex = 0;
+        renderLightbox();
+        document.getElementById('galleryLightbox').classList.add('open');
+      }
+
+      function closeGalleryLightbox() {
+        document.getElementById('galleryLightbox').classList.remove('open');
+      }
+
+      function stepLightbox(delta) {
+        if (!activeCards.length) return;
+        currentIndex = (currentIndex + delta + activeCards.length) % activeCards.length;
+        renderLightbox();
+      }
+
+      document.addEventListener('keydown', function (e) {
+        var lb = document.getElementById('galleryLightbox');
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeGalleryLightbox();
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+      });
+    </script>
+    <script src="loader.js"></script>
+  </body>
+</html>
