@@ -54,21 +54,22 @@
                 <h2 class="card-title" style="font-size: 1.375rem">Formulaire de demande</h2>
                 <p style="font-size: 0.875rem; color: var(--muted); margin-top: 0.25rem">Renseignez vos coordonnées pour recevoir une proposition technique et financière.</p>
               </div>
-              <form id="contactForm" onsubmit="submitContactForm(event)" style="margin-top: 1.5rem">
+              <div id="formFeedback" style="display: none; margin-top: 1.25rem; padding: 1rem; border-radius: 0.75rem; background: #ECFDF5; border: 1px solid #A7F3D0; color: #064E3B; font-size: 0.875rem"></div>
+              <form id="contactForm" action="https://formspree.io/f/mdezppry" method="POST" onsubmit="submitContactForm(event)" style="margin-top: 1.5rem">
                 <div class="grid-2" style="gap: 1rem">
-                  <div class="form-group"><label for="fullName" class="form-label">Nom &amp; Prénoms *</label><input id="fullName" type="text" required class="form-control" placeholder="Ex. Kouadio Yao" /></div>
-                  <div class="form-group"><label for="org" class="form-label">Structure / Entreprise</label><input id="org" type="text" class="form-control" placeholder="Collectivité / Société" /></div>
+                  <div class="form-group"><label for="fullName" class="form-label">Nom &amp; Prénoms *</label><input id="fullName" name="fullName" type="text" required class="form-control" placeholder="Ex. Kouadio Yao" /></div>
+                  <div class="form-group"><label for="org" class="form-label">Structure / Entreprise</label><input id="org" name="organization" type="text" class="form-control" placeholder="Collectivité / Société" /></div>
                 </div>
                 <div class="grid-2" style="gap: 1rem">
-                  <div class="form-group"><label for="phone" class="form-label">Téléphone *</label><input id="phone" type="tel" required class="form-control font-mono" placeholder="+225 07 00 00 00 00" /></div>
-                  <div class="form-group"><label for="email" class="form-label">Adresse e-mail *</label><input id="email" type="email" required class="form-control" placeholder="nom@organisation.ci" /></div>
+                  <div class="form-group"><label for="phone" class="form-label">Téléphone *</label><input id="phone" name="phone" type="tel" required class="form-control font-mono" placeholder="+225 07 00 00 00 00" /></div>
+                  <div class="form-group"><label for="email" class="form-label">Adresse e-mail *</label><input id="email" name="email" type="email" required class="form-control" placeholder="nom@organisation.ci" /></div>
                 </div>
                 <div class="grid-2" style="gap: 1rem">
-                  <div class="form-group"><label for="domainSelect" class="form-label">Domaine d’intervention *</label><select id="domainSelect" class="form-control"><option value="travaux-publics">01. Travaux Publics</option><option value="batiments">02. Bâtiments</option><option value="forage-hydraulique">03. Forage &amp; Hydraulique</option><option value="exploitation-miniere">04. Exploitation Minière</option><option value="electricite-industrielle">05. Électricité Industrielle</option><option value="mecanique-industrielle">06. Mécanique Industrielle</option><option value="equipement-bureautique">07. Équipement Bureautique</option><option value="commerce-import-export">08. Commerce Import-Export</option></select></div>
-                  <div class="form-group"><label for="subject" class="form-label">Objet</label><input id="subject" type="text" class="form-control" placeholder="Demande de cotation" /></div>
+                  <div class="form-group"><label for="domainSelect" class="form-label">Domaine d’intervention *</label><select id="domainSelect" name="domain" class="form-control"><option value="travaux-publics">01. Travaux Publics</option><option value="batiments">02. Bâtiments</option><option value="forage-hydraulique">03. Forage &amp; Hydraulique</option><option value="exploitation-miniere">04. Exploitation Minière</option><option value="electricite-industrielle">05. Électricité Industrielle</option><option value="mecanique-industrielle">06. Mécanique Industrielle</option><option value="equipement-bureautique">07. Équipement Bureautique</option><option value="commerce-import-export">08. Commerce Import-Export</option></select></div>
+                  <div class="form-group"><label for="subject" class="form-label">Objet</label><input id="subject" name="subject" type="text" class="form-control" placeholder="Demande de cotation" /></div>
                 </div>
-                <div class="form-group"><label for="message" class="form-label">Description du besoin &amp; localisation *</label><textarea id="message" rows="5" required class="form-control" placeholder="Précisez la nature des travaux et la localité..."></textarea></div>
-                <button type="submit" class="btn btn-primary btn-lg">Transmettre ma demande</button>
+                <div class="form-group"><label for="message" class="form-label">Description du besoin &amp; localisation *</label><textarea id="message" name="message" rows="5" required class="form-control" placeholder="Précisez la nature des travaux et la localité..."></textarea></div>
+                <button id="submitBtn" type="submit" class="btn btn-primary btn-lg">Transmettre ma demande</button>
               </form>
             </div>
           </div>
@@ -138,16 +139,114 @@
         }
       })();
       function showToast(title, desc) {
-        var c = document.getElementById('toastContainer'), el = document.createElement('div');
-        el.className = 'toast'; el.innerHTML = '<div class="toast-title">' + title + '</div><div class="toast-desc">' + desc + '</div>';
-        c.appendChild(el); setTimeout(function () { el.remove(); }, 6000);
+        var c = document.getElementById('toastContainer');
+        var el = document.createElement('div');
+        el.className = 'toast';
+        var titleEl = document.createElement('div');
+        titleEl.className = 'toast-title';
+        titleEl.textContent = title;
+        var descEl = document.createElement('div');
+        descEl.className = 'toast-desc';
+        descEl.textContent = desc;
+        el.appendChild(titleEl);
+        el.appendChild(descEl);
+        c.appendChild(el);
+        setTimeout(function () { el.remove(); }, 6000);
+      }
+      function renderFeedback(title, desc, isError) {
+        var box = document.getElementById('formFeedback');
+        if (!box) return;
+        box.textContent = '';
+        box.style.background = isError ? '#FEF2F2' : '#ECFDF5';
+        box.style.borderColor = isError ? '#FECACA' : '#A7F3D0';
+        box.style.color = isError ? '#7F1D1D' : '#064E3B';
+        var p1 = document.createElement('p');
+        p1.style.fontWeight = '700';
+        p1.style.margin = '0';
+        p1.textContent = title;
+        var p2 = document.createElement('p');
+        p2.style.margin = '0.35rem 0 0';
+        p2.style.color = isError ? '#991B1B' : '#065F46';
+        p2.textContent = desc;
+        box.appendChild(p1);
+        box.appendChild(p2);
+        box.style.display = 'block';
       }
       function submitContactForm(e) {
         e.preventDefault();
+        var form = e.target;
+        var btn = document.getElementById('submitBtn');
         var fullName = document.getElementById('fullName').value.trim();
-        if (fullName.length < 2) return;
-        showToast('Demande transmise avec succès', 'Merci ' + fullName + '. Votre demande a bien été enregistrée pour traitement par EKD SARL.');
-        e.target.reset();
+        var org = document.getElementById('org').value.trim();
+        var phone = document.getElementById('phone').value.trim();
+        var email = document.getElementById('email').value.trim();
+        var domainSel = document.getElementById('domainSelect');
+        var domainTitle = domainSel.options[domainSel.selectedIndex].text;
+        var subject = document.getElementById('subject').value.trim() || ('Demande d\'information — ' + domainTitle);
+        var message = document.getElementById('message').value.trim();
+        if (fullName.length < 2 || !email || !message) return;
+
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Transmission en cours...';
+        }
+
+        var payload = {
+          fullName: fullName,
+          organization: org || 'Particulier / Maître d’ouvrage',
+          phone: phone,
+          email: email,
+          domain: domainTitle,
+          subject: subject,
+          _subject: '[EKD SARL] ' + subject,
+          _replyto: email,
+          message: message
+        };
+
+        fetch(form.action, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        })
+          .then(function (res) {
+            return res.json().catch(function () { return {}; }).then(function (data) {
+              return { ok: res.ok, data: data };
+            });
+          })
+          .then(function (result) {
+            if (result.ok) {
+              renderFeedback(
+                'Votre demande a bien été envoyée à contact@ekdsarl.ci',
+                'Merci ' + fullName + '. Notre direction technique vous répondra dans les plus brefs délais.',
+                false
+              );
+              showToast('Message envoyé avec succès', 'Votre demande a été transmise à contact@ekdsarl.ci.');
+              form.reset();
+            } else {
+              var msg = (result.data && result.data.errors && result.data.errors[0] && result.data.errors[0].message)
+                ? result.data.errors[0].message
+                : 'Une erreur est survenue lors de l’envoi. Veuillez réessayer.';
+              renderFeedback('Échec d’envoi', msg, true);
+              showToast('Échec d’envoi', msg);
+            }
+          })
+          .catch(function () {
+            renderFeedback(
+              'Connexion impossible',
+              'Impossible de joindre le service d’envoi pour le moment. Veuillez vérifier votre connexion et réessayer.',
+              true
+            );
+            showToast('Échec d’envoi', 'Impossible de joindre le service d’envoi.');
+          })
+          .finally(function () {
+            if (btn) {
+              btn.disabled = false;
+              btn.textContent = 'Transmettre ma demande';
+            }
+          });
       }
     </script>
     <script src="loader.js"></script>
